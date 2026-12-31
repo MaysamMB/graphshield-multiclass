@@ -67,6 +67,25 @@ validation or test part.
 | xss | 10,595 | 2,271 | 2,271 | 15,137 |
 | **Total** | **122,319** | **26,216** | **26,213** | **174,748** |
 
+## Note: graph connectivity (open point)
+
+The graph is not built yet, but its connectivity was checked on the cleaned data. With IP
+addresses as nodes and connections as edges, it has **4 separate components**:
+
+| Component | Addresses | Connections | Types |
+|---|---:|---:|---|
+| 1 (IPv4) | 592 | 173,236 | all ten types |
+| 2 (IPv6) | 141 | 1,440 | normal only |
+| 3 (IPv6) | 17 | 67 | normal only |
+| 4 (IPv6) | 4 | 5 | normal only |
+
+The three small components contain only IPv6 addresses. No connection in the data links an
+IPv6 address to an IPv4 address, so they stay separate.
+
+**Current decision:** the IPv6 connections are kept. **If one connected graph is needed later,**
+removing them (1,512 connections, 0.9%, all normal) leaves a single component in the full data
+and in each of the three parts, without removing any attack and without adding artificial edges.
+
 ## Run
 
 ```
