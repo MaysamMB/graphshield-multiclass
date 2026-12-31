@@ -1,0 +1,6 @@
+# Original dataset file: download it once, keep it locally
+data/raw/*
+!data/raw/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/

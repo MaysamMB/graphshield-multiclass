@@ -1,0 +1,117 @@
+{
+  "seed": 42,
+  "target_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "cleaning": {
+    "raw_rows": 211043,
+    "removed_not_between_two_devices": {
+      "self_connection": 16600,
+      "multicast": 5305,
+      "broadcast": 1727
+    },
+    "removed_exact_duplicates": 12663,
+    "clean_rows": 174748,
+    "clean_rows_per_type": {
+      "normal": 26326,
+      "backdoor": 18711,
+      "ddos": 19993,
+      "dos": 18992,
+      "injection": 19956,
+      "mitm": 1037,
+      "password": 19861,
+      "ransomware": 14735,
+      "scanning": 20000,
+      "xss": 15137
+    },
+    "raw_rows_per_type": {
+      "normal": 50000,
+      "backdoor": 20000,
+      "ddos": 20000,
+      "dos": 20000,
+      "injection": 20000,
+      "mitm": 1043,
+      "password": 20000,
+      "ransomware": 20000,
+      "scanning": 20000,
+      "xss": 20000
+    }
+  },
+  "twin_groups": 101365,
+  "twin_groups_in_more_than_one_part": 0,
+  "actual_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "rows_per_type": {
+    "normal": {
+      "train": 18428,
+      "val": 3949,
+      "test": 3949,
+      "total": 26326
+    },
+    "backdoor": {
+      "train": 13097,
+      "val": 2807,
+      "test": 2807,
+      "total": 18711
+    },
+    "ddos": {
+      "train": 13995,
+      "val": 2999,
+      "test": 2999,
+      "total": 19993
+    },
+    "dos": {
+      "train": 13294,
+      "val": 2849,
+      "test": 2849,
+      "total": 18992
+    },
+    "injection": {
+      "train": 13969,
+      "val": 2994,
+      "test": 2993,
+      "total": 19956
+    },
+    "mitm": {
+      "train": 725,
+      "val": 156,
+      "test": 156,
+      "total": 1037
+    },
+    "password": {
+      "train": 13902,
+      "val": 2980,
+      "test": 2979,
+      "total": 19861
+    },
+    "ransomware": {
+      "train": 10314,
+      "val": 2211,
+      "test": 2210,
+      "total": 14735
+    },
+    "scanning": {
+      "train": 14000,
+      "val": 3000,
+      "test": 3000,
+      "total": 20000
+    },
+    "xss": {
+      "train": 10595,
+      "val": 2271,
+      "test": 2271,
+      "total": 15137
+    },
+    "total": {
+      "train": 122319,
+      "val": 26216,
+      "test": 26213,
+      "total": 174748
+    }
+  }
+}
