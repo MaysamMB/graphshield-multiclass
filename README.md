@@ -9,7 +9,7 @@ the type of each connection (normal or one of nine attacks), not only to flag it
 | Step | State |
 |---|---|
 | Cleaning and 70/15/15 split | Done |
-| Communication graph with NetworkX, connectivity check | Planned |
+| Communication graph and node features with NetworkX | Done |
 | GAT training, with GCN and rule-based baselines | Planned |
 
 No model has been trained in this repository.
@@ -19,9 +19,10 @@ No model has been trained in this repository.
 ```
 data/raw/      original file (not uploaded, see below)
 data/splits/   train.csv, val.csv, test.csv
-src/           cleaning.py, split.py
-reports/       split_counts.csv, split_report.json
-tests/         checks on the saved split
+data/graphs/   nodes and edges of the graph of each part
+src/           cleaning.py, split.py, graph.py, draw_graph.py
+reports/       split and graph summaries, picture of the training graph
+tests/         checks on the saved split and the graphs
 ```
 
 ## Dataset
@@ -67,10 +68,29 @@ validation or test part.
 | xss | 10,595 | 2,271 | 2,271 | 15,137 |
 | **Total** | **122,319** | **26,216** | **26,213** | **174,748** |
 
+## Communication graph
+
+Each part has its own graph, built only from its own connections. A node is an IP address. A
+directed edge groups all connections sent from one address to another.
+
+| Part | Connections | Nodes | Directed edges | Components |
+|---|---:|---:|---:|---:|
+| Train | 122,319 | 679 | 850 | 4 |
+| Val | 26,216 | 361 | 443 | 5 |
+| Test | 26,213 | 347 | 434 | 5 |
+
+`*_nodes.csv` holds ten features for each device, and `*_edges.csv` holds the totals, averages and
+category counts of each edge. The values are not scaled, and the files contain no traffic type.
+The IP addresses in them only identify nodes and are not features.
+
+![Communication graph of the training part](reports/training_graph.png)
+
+Red marks devices that are suspicious by the true labels. It is not a model result.
+
 ## Note: graph connectivity (open point)
 
-The graph is not built yet, but its connectivity was checked on the cleaned data. With IP
-addresses as nodes and connections as edges, it has **4 separate components**:
+With IP addresses as nodes and connections as edges, the graph of the full cleaned data has
+**4 separate components**:
 
 | Component | Addresses | Connections | Types |
 |---|---:|---:|---|
@@ -91,7 +111,9 @@ and in each of the three parts, without removing any attack and without adding a
 ```
 pip install -r requirements.txt
 python src/split.py        # needs data/raw/train_test_network.csv
-python -m pytest           # checks the saved split files
+python src/graph.py        # builds the three graphs from data/splits
+python src/draw_graph.py   # draws the training graph
+python -m pytest           # checks the saved split and graph files
 ```
 
 ## Rules for later steps

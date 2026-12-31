@@ -1,0 +1,46 @@
+{
+  "train": {
+    "connections": 122319,
+    "nodes": 679,
+    "internal_nodes": 26,
+    "directed_edges": 850,
+    "density": 0.0018,
+    "component_sizes": [
+      536,
+      125,
+      16,
+      2
+    ],
+    "average_clustering": 0.033
+  },
+  "val": {
+    "connections": 26216,
+    "nodes": 361,
+    "internal_nodes": 26,
+    "directed_edges": 443,
+    "density": 0.0034,
+    "component_sizes": [
+      271,
+      78,
+      8,
+      2,
+      2
+    ],
+    "average_clustering": 0.023
+  },
+  "test": {
+    "connections": 26213,
+    "nodes": 347,
+    "internal_nodes": 26,
+    "directed_edges": 434,
+    "density": 0.0036,
+    "component_sizes": [
+      257,
+      78,
+      6,
+      3,
+      3
+    ],
+    "average_clustering": 0.034
+  }
+}
